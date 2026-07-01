@@ -1,0 +1,52 @@
+/* ============================================================
+   ШАПКА
+   ============================================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+  display: block;
+}
+
+/* ============================================================
+   ОСНОВНОЙ МАКЕТ (контент + TOC)
+   ============================================================ */
+.layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.content { min-width: 0; }
+
+@media (max-width: 1024px) {
+  .toc { display: none; }
+}

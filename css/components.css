@@ -1,0 +1,209 @@
+/* ============================================================
+   ВКЛАДКИ В ШАПКЕ
+   ============================================================ */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--muted);
+  padding: 4px;
+  border-radius: var(--radius);
+}
+
+.tab {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: calc(var(--radius) - 2px);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.tab:hover { color: var(--foreground); }
+
+.tab.active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 0 0 1px var(--primary), 0 0 12px rgba(34, 197, 94, 0.25);
+}
+
+/* ============================================================
+   БОКОВОЕ МЕНЮ РАЗДЕЛОВ (TOC)
+   ============================================================ */
+.toc {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  z-index: 50;
+  width: 220px;
+  padding: 8px;
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius);
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toc-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: calc(var(--radius) - 2px);
+  color: var(--muted-foreground);
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.15s;
+}
+
+.toc-link:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.toc-link.active {
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* ============================================================
+   КОНТЕНТ ВКЛАДКИ
+   ============================================================ */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.guide-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.guide-subtitle {
+  color: var(--muted-foreground);
+  margin: 0 0 40px;
+  font-size: 15px;
+}
+
+.section {
+  margin-bottom: 56px;
+  scroll-margin-top: 96px;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.section-lead {
+  color: var(--muted-foreground);
+  margin: 0 0 24px;
+}
+
+/* ============================================================
+   ШАГ: медиа слева, текст справа
+   ============================================================ */
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .step { grid-template-columns: 1fr; }
+}
+
+.step-media {
+  background: var(--muted);
+  border-radius: calc(var(--radius) - 2px);
+  overflow: hidden;
+  max-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.step-media img,
+.step-media video {
+  width: 100%;
+  height: auto;
+  max-height: 700px;
+  object-fit: contain;
+  display: block;
+}
+
+.step-media-placeholder {
+  text-align: center;
+  padding: 24px;
+}
+
+.step-media-placeholder .icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  opacity: 0.4;
+}
+
+.step-body { padding-top: 4px; }
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.step-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.step-text {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.step-text p { margin: 0 0 10px; }
+.step-text p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   КОЛАУТ (подсказка / предупреждение)
+   ============================================================ */
+.callout {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--accent);
+  border-left: 3px solid var(--ring);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--foreground);
+}
