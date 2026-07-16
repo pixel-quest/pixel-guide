@@ -34,10 +34,12 @@
     return `<img src="${esc(src)}" alt="" loading="lazy">`;
   }
 
-  function renderStep(step) {
+  function renderStep(step, sectionId, index) {
+    const stepId = `${sectionId}-step-${index + 1}`;
+    const hasMedia = step.media !== undefined && step.media !== null;
     return `
-      <div class="step">
-        <div class="step-media">${renderMedia(step.media)}</div>
+      <div class="step${hasMedia ? "" : " step--no-media"}" id="${stepId}">
+        ${hasMedia ? `<div class="step-media">${renderMedia(step.media)}</div>` : ""}
         <div class="step-body">
           ${step.num ? `<div class="step-num">${esc(step.num)}</div>` : ""}
           ${step.title ? `<h3 class="step-title">${esc(step.title)}</h3>` : ""}
@@ -53,7 +55,7 @@
       <div class="section" id="${esc(sec.id)}">
         <h2 class="section-title">${esc(sec.title)}</h2>
         ${sec.lead ? `<p class="section-lead">${esc(sec.lead)}</p>` : ""}
-        ${(sec.steps || []).map(renderStep).join("")}
+        ${(sec.steps || []).map((step, i) => renderStep(step, sec.id, i)).join("")}
       </div>
     `;
   }
