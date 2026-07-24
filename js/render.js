@@ -72,7 +72,7 @@
     const guide = pickGuide();
     const root = document.getElementById("content");
     root.innerHTML = `
-      <h1 class="guide-title">${esc(guide.title)}</h1>
+      ${guide.title ? `<h1 class="guide-title">${esc(guide.title)}</h1>` : ""}
       ${guide.subtitle ? `<p class="guide-subtitle">${esc(guide.subtitle)}</p>` : ""}
       ${(guide.sections || []).map(renderSection).join("")}
     `;
