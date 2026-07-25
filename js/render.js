@@ -1,7 +1,7 @@
 /* ============================================================
-   РЕНДЕР: строит DOM активного гайда из window.GUIDE_CONTENT
-   Какой гайд показать — определяется query-параметром ?guide=<key>
-   Если параметр отсутствует или не найден — показываем "default"
+   РЕНДЕР: строит DOM гайда из window.GUIDE_CONTENT.default
+   Гайд один. Особенности Windows-сборки помечаются синим
+   примечанием (поле winNote у шага).
    ============================================================ */
 
 (function () {
@@ -45,6 +45,7 @@
           ${step.title ? `<h3 class="step-title">${esc(step.title)}</h3>` : ""}
           <div class="step-text">${step.text || ""}</div>
           ${step.callout ? `<div class="callout">${step.callout}</div>` : ""}
+          ${step.winNote ? `<div class="callout callout--win"><span class="win-badge">Windows</span>${step.winNote}</div>` : ""}
         </div>
       </div>
     `;
@@ -61,10 +62,7 @@
   }
 
   function pickGuide() {
-    const params = new URLSearchParams(window.location.search);
-    const key = params.get("guide");
     const content = window.GUIDE_CONTENT || {};
-    if (key && content[key]) return content[key];
     return content.default || { title: "Руководство", sections: [] };
   }
 
