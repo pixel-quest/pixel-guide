@@ -1,15 +1,18 @@
+---
+layout: null
+---
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-revision="{{ site.github.build_revision }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pixel Quest — Руководство пользователя</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
-  <link rel="stylesheet" href="css/theme.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/theme.css?v={{ site.github.build_revision }}" />
+  <link rel="stylesheet" href="css/base.css?v={{ site.github.build_revision }}" />
+  <link rel="stylesheet" href="css/layout.css?v={{ site.github.build_revision }}" />
+  <link rel="stylesheet" href="css/components.css?v={{ site.github.build_revision }}" />
 </head>
 <body>
 
@@ -33,9 +36,9 @@
   </div>
 
   <!-- Скрипты: порядок важен -->
-  <script src="js/content.js"></script>
-  <script src="js/render.js"></script>
-  <script src="js/toc.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/content.js?v={{ site.github.build_revision }}"></script>
+  <script src="js/render.js?v={{ site.github.build_revision }}"></script>
+  <script src="js/toc.js?v={{ site.github.build_revision }}"></script>
+  <script src="js/main.js?v={{ site.github.build_revision }}"></script>
 </body>
 </html>
